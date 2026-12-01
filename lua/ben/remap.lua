@@ -56,8 +56,8 @@ vim.keymap.set("n", "<leader>+", "<C-w>+")
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function()
     local commentString = string.sub(vim.bo.commentstring, 0, string.find(vim.bo.commentstring, ' '))
-    vim.keymap.set("n", "<leader>n", "O" .. commentString .. "NOTE(ben):<Esc>A<Space>")
-    vim.keymap.set("n", "<leader>m", "O" .. commentString .. "TODO(ben):<Esc>A<Space>")
+    vim.keymap.set("n", "<leader>n", "O" .. commentString .. "NOTE(ben):<Space>")
+    vim.keymap.set("n", "<leader>m", "O" .. commentString .. "TODO(ben):<Space>")
   end
 })
 
@@ -72,28 +72,6 @@ else
   end)
 end
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
-
--- Quick make
-if vim.fn.has('mac') ~= 1 then
-  vim.keymap.set({ 'n', 'v' }, "<leader>b", function()
-    local enter_code = vim.api.nvim_replace_termcodes("<CR>", false, false, true)
-    local buf = vim.api.nvim_create_buf(false, false) + 1
-    vim.cmd("belowright split")
-    vim.cmd("resize 20")
-    vim.cmd("terminal")
-    vim.cmd("setlocal nonumber norelativenumber nobuflisted")
-    vim.api.nvim_buf_set_keymap(
-      buf,
-      "t", "<C-T>", "<cmd>close<CR>",
-      { noremap = true, silent = true }
-    )
-    vim.cmd("bprev")
-    vim.cmd.b(buf)
-    vim.cmd("startinsert!")
-    vim.api.nvim_feedkeys("make"
-      .. enter_code, 't', true)
-  end)
-end
 
 -- Scratch file
 vim.keymap.set("n", "<leader>S", function()
